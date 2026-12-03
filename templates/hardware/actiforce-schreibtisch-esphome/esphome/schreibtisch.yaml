@@ -175,7 +175,7 @@ globals:
 # ============================================================================
 light:
   - platform: esp32_rmt_led_strip
-    rgb_order: GRB                        
+    channel_colors: GRB                        
     chipset: WS2812                       
     pin: ${gpio_led_data}                 # GPIO16 (D4)
     num_leds: ${num_leds}
