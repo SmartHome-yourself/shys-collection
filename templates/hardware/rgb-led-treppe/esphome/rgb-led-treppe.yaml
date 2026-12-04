@@ -118,7 +118,9 @@ wifi:
     password: "fnlIp2hjHmrL"
     ap_timeout: 30s
 
+# ota: false schließt /update; sonst WARNING neben ota encryption
 web_server:
+  ota: false
 captive_portal:
 
 api:
@@ -126,8 +128,8 @@ api:
     key: !secret ESPHOME_ENCRYPTION_KEY
 
 ota:
-  platform: esphome
-  password: !secret ota_password
+  - platform: esphome
+    encryption:
 
 
 esphome:

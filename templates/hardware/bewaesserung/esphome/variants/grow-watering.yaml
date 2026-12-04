@@ -522,7 +522,7 @@ number:
   
   # Pumpen-Kalibrierung
   - platform: template
-    name: "Pumpenleistung (ml/s)"
+    name: "Pumpenleistung (ml⁄s)"
     id: pump_ml_per_sec_input
     icon: "mdi:pump"
     mode: box

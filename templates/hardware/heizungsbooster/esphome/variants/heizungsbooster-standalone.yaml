@@ -8,8 +8,9 @@ substitutions:
   # -----------------------
   # Sicherheit & Netzwerk
   # -----------------------
-  # api_encryption_key: !secret api_encryption_key      # NICHT BENÖTIGT für Standalone-Betrieb
-  ota_password: !secret ota_password                  # Passwort für den OTA Update (z.B. "InM2TlqVfJe4")
+  # api_encryption_key: !secret api_encryption_key      # NICHT BENÖTIGT für Standalone-Betrieb (API aus)
+  # OTA nutzt denselben Key-Namen wie API, ohne api:-Block explizit setzen
+  ota_encryption_key: !secret api_encryption_key
   ap_ssid: ${device_name}_AP                          # SSID für den Access Point (z.B. "shys-heizungsbooster_AP")
   ap_password: !secret ap_password                    # Passwort für den Access Point (z.B. "InM2TlqVfJe4")
 
@@ -32,6 +33,8 @@ substitutions:
   # Taster Konfiguration
   # ----------------------
   pin_mode_button: GPIO14                             # Pin für den Mode-Button (z.B. GPIO14)
+  # ESP8266: GPIO16 hat kein Interrupt-Support (Hardware-Limit). Set-Button bleibt
+  # auf GPIO16 (Platine); Compile-Hinweis zu Interrupts ist erwartet, nicht behebbar.
   pin_set_button: GPIO16                              # Pin für den Set-Button (z.B. GPIO16)
 
   pin_scl: GPIO5                                      # Pin für den SCL-Pin (z.B. GPIO5)
@@ -83,7 +86,8 @@ logger:
 
 ota:
   - platform: esphome
-    password: ${ota_password}
+    encryption:
+      key: ${ota_encryption_key}
 
 wifi:
   ssid: !secret wifi_ssid
