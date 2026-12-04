@@ -65,6 +65,7 @@ Das System nutzt mehrere Temperatursensoren mit einer klaren Priorisierung:
 #### Set-Button (GPIO16)
 - **Nur im MANUAL-Modus aktiv**
 - Ändert die Lüftergeschwindigkeit in 25% Stufen: **0% → 25% → 50% → 75% → 100% → 0%**
+- **Hinweis ESP8266:** GPIO16 unterstützt keine Interrupts (Hardware-Limit). Der Compile-Hinweis dazu ist erwartet; Pin bleibt wegen der Platine.
 
 ### Konfigurierbare Parameter
 

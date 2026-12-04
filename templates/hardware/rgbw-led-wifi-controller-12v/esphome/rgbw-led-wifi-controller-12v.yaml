@@ -1,5 +1,5 @@
 esphome:
-  name: rgb_youtube
+  name: rgb-youtube
 
 esp8266:
   board: nodemcuv2
@@ -19,8 +19,8 @@ api:
   encryption:
     key: !secret api_encryption_key
 ota:
-  platform: esphome
-  password: !secret HA_OTA_Password
+  - platform: esphome
+    encryption:
 
 light:
   - platform: rgbw

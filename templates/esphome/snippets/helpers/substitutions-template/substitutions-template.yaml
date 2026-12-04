@@ -28,7 +28,6 @@ substitutions:
   
   # Home Assistant Einstellungen
   api_encryption_key: !secret api_encryption_key
-  ota_password: !secret ota_password
   
   # Hardware-spezifische Einstellungen
   i2c_scan: "true"
@@ -63,10 +62,10 @@ api:
   encryption:
     key: ${api_encryption_key}
 
-# OTA-Updates
+# OTA-Updates (encryption ohne key erbt den API-Key)
 ota:
   - platform: esphome
-    password: ${ota_password}
+    encryption:
 
 # Protokollierung
 logger:

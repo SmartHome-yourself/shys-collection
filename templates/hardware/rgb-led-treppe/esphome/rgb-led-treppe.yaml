@@ -126,8 +126,8 @@ api:
     key: !secret ESPHOME_ENCRYPTION_KEY
 
 ota:
-  platform: esphome
-  password: !secret ota_password
+  - platform: esphome
+    encryption:
 
 
 esphome:

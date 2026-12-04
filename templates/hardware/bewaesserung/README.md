@@ -96,6 +96,7 @@ Das System steuert **4 Tauchpumpen (5V)** mit diversen Sicherheitsfunktionen:
 - Funktioniert in den Modi **Auto** und **Manuell**
 - Im **Notaus-Modus** werden Pumpen blockiert
 - Nur wenn Wasser im Tank verfügbar
+- **Hinweis ESP8266:** GPIO16 unterstützt keine Interrupts (Hardware-Limit). Der Compile-Hinweis dazu ist erwartet; Pin bleibt wegen der Platine.
 
 **Pumpen-Zyklus:** Pumpe 1 → 2 → 3 → 4 → 1 (abhängig von `anzahl_pumpen` Einstellung)
 

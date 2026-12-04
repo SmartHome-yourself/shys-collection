@@ -71,7 +71,6 @@ substitutions:
   ap_password: !secret ap_password
 
   api_encryption_key: !secret api_encryption_key
-  ota_password: !secret ota_password
 
 
   # -----------------------
@@ -90,6 +89,8 @@ substitutions:
   
   # Buttons
   pin_mode_button: GPIO14
+  # ESP8266: GPIO16 hat kein Interrupt-Support (Hardware-Limit). Set-Button nutzt
+  # on_click/on_multi_click mit Polling; Compile-Hinweis zu Interrupts ist erwartet.
   pin_set_button: GPIO16
   
 
@@ -137,7 +138,7 @@ api:
 
 ota:
   - platform: esphome
-    password: ${ota_password}
+    encryption:
 
 # ⚠️ OPTIONAL: Web-Interface für autonomen Betrieb
 # Ermöglicht lokalen Zugriff auf Sensoren/Schalter ohne Home Assistant
